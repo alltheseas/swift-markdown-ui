@@ -29,6 +29,8 @@ struct InlineText: View {
         attributes: attributes
       )
     }
+    // Allow text to grow vertically to prevent truncation when line spacing is applied
+    .fixedSize(horizontal: false, vertical: true)
     .task(id: self.inlines) {
       self.inlineImages = (try? await self.loadInlineImages()) ?? [:]
     }
